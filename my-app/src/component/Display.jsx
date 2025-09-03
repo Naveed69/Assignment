@@ -6,17 +6,17 @@ const TeamSyncComponent = () => {
   const carouselItems = [
     {
       image:
-        "https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=1000&q=80",
       text: "Collaborate seamlessly with your team from anywhere in the world.",
     },
     {
       image:
-        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80",
       text: "Boost productivity with our intuitive tools and workflows.",
     },
     {
       image:
-        "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=1000&q=80",
       text: "Keep everything in sync across all your devices in real-time.",
     },
   ];
@@ -38,13 +38,11 @@ const TeamSyncComponent = () => {
 
   const handleVideoClick = () => {
     if (isVideoPlaying) {
-      // Pause video by navigating to about:blank
       if (videoIframeRef.current) {
         videoIframeRef.current.src = "about:blank";
       }
       setIsVideoPlaying(false);
     } else {
-      // Play video by setting the YouTube URL
       if (videoIframeRef.current) {
         videoIframeRef.current.src =
           "https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1";
@@ -70,13 +68,13 @@ const TeamSyncComponent = () => {
       <h1 style={styles.title}>Team Sync</h1>
 
       <div style={styles.grid}>
-        {/* First Box with Carousel */}
-        <div style={styles.box}>
+        {/* 🔹 Combined Box (Carousel spans 2 columns) */}
+        <div style={{ ...styles.box, gridColumn: "span 2" }}>
           <div style={styles.boxHeader}>
             <div style={styles.boxIcon}>
               <i className="fas fa-images"></i>
             </div>
-            <h2 style={styles.boxTitle}>Better</h2>
+            <h2 style={styles.boxTitle}>Better & Closer</h2>
           </div>
           <div style={styles.carouselWrapper}>
             <div style={styles.carouselContainer}>
@@ -117,12 +115,6 @@ const TeamSyncComponent = () => {
 
         {/* Other Boxes */}
         {[
-          {
-            icon: "fas fa-arrows-alt-h",
-            title: "Now Closer",
-            content:
-              "Distance is no longer a barrier. Our platform brings team members closer than ever before with real-time collaboration tools.",
-          },
           {
             icon: "fas fa-users",
             title: "Team",
@@ -257,7 +249,6 @@ const styles = {
     flexDirection: "column",
     width: "100%",
   },
-
   carouselContainer: {
     position: "relative",
     borderRadius: "10px",
@@ -266,16 +257,14 @@ const styles = {
     minHeight: "350px",
     width: "100%",
   },
-
   carousel: {
     display: "flex",
     transition: "transform 0.5s ease",
     height: "100%",
     width: "100%",
   },
-
   carouselItem: {
-    flex: "0 0 100%", // each slide takes full width
+    flex: "0 0 100%",
     height: "100%",
     display: "flex",
     flexDirection: "column",
@@ -285,7 +274,6 @@ const styles = {
     textAlign: "center",
     boxSizing: "border-box",
   },
-
   imageContainer: {
     width: "100%",
     height: "250px",
@@ -293,14 +281,12 @@ const styles = {
     borderRadius: "8px",
     marginBottom: "15px",
   },
-
   carouselImg: {
     width: "100%",
     height: "100%",
     objectFit: "cover",
     display: "block",
   },
-
   carouselBtn: {
     position: "absolute",
     top: "50%",
@@ -316,14 +302,12 @@ const styles = {
     alignItems: "center",
     cursor: "pointer",
     transition: "background 0.3s ease",
-    zIndex: 9999, // ensure on top of everything
-    pointerEvents: "auto", // clickable even if inside overlay
+    zIndex: 9999,
   },
-
   videoContainer: {
     position: "relative",
     width: "100%",
-    paddingTop: "56.25%", // 16:9 Aspect Ratio
+    paddingTop: "56.25%",
     borderRadius: "10px",
     overflow: "hidden",
     cursor: "pointer",
